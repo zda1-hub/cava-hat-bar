@@ -1,0 +1,23 @@
+.cava-store .cava-events,.cava-store .cava-event-gallery{padding:80px 5%;scroll-margin-top:140px;color:#3a241d}
+.cava-store .cava-events{background:#f4ece5}
+.cava-store .cava-event-intro{max-width:740px;margin:0 auto 36px;text-align:center}
+.cava-store .cava-events h2,.cava-store .cava-event-gallery h2{font:400 clamp(2rem,3.3vw,3rem)/1.15 Georgia,serif;margin:14px 0 20px;letter-spacing:-.02em}
+.cava-store .cava-events p,.cava-store .cava-event-gallery p{font-size:1rem;line-height:1.65}
+.cava-store .cava-events .cava-eyebrow,.cava-store .cava-event-gallery .cava-eyebrow{font-size:.875rem;letter-spacing:.12em}
+.cava-store .cava-event-context{font-weight:600;margin-top:22px}
+.cava-store .cava-event-packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1300px;margin:auto}
+.cava-store .cava-event-packages article{background:#fff;padding:32px 28px;border-top:3px solid #ac854a;min-width:0}
+.cava-store .cava-event-packages h3{font:400 1.75rem/1.2 Georgia,serif;margin:0 0 12px}
+.cava-store .cava-event-includes{min-height:3.3em;margin:0 0 20px}
+.cava-store .cava-event-packages table{width:100%;border-collapse:collapse;font-size:1rem}
+.cava-store .cava-event-packages th,.cava-store .cava-event-packages td{padding:14px 0;border-bottom:1px solid #e8d8ca;text-align:left}
+.cava-store .cava-event-packages thead th{font-size:.875rem;font-weight:600}
+.cava-store .cava-event-packages tbody th{font-weight:400}
+.cava-store .cava-event-packages td,.cava-store .cava-event-packages th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cava-store .cava-events .cava-event-note{max-width:900px;margin:28px auto 0;font-size:.875rem;text-align:center}
+.cava-store .cava-gallery-heading{margin-bottom:32px;max-width:760px}
+.cava-store .cava-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cava-store .cava-gallery-grid figure{margin:0;overflow:hidden;background:#e8d8ca;aspect-ratio:4/5}
+.cava-store .cava-gallery-grid img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.cava-store .cava-event-packages{gap:14px}.cava-store .cava-event-packages article{padding:24px 18px}}
+@media(max-width:760px){.cava-store .cava-events,.cava-store .cava-event-gallery{padding:48px 20px;scroll-margin-top:110px}.cava-store .cava-event-packages{grid-template-columns:1fr;gap:20px}.cava-store .cava-event-includes{min-height:0}.cava-store .cava-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
