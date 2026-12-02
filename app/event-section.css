@@ -21,3 +21,39 @@
 .cava-store .cava-gallery-grid img{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:900px){.cava-store .cava-event-packages{gap:14px}.cava-store .cava-event-packages article{padding:24px 18px}}
 @media(max-width:760px){.cava-store .cava-events,.cava-store .cava-event-gallery{padding:48px 20px;scroll-margin-top:110px}.cava-store .cava-event-packages{grid-template-columns:1fr;gap:20px}.cava-store .cava-event-includes{min-height:0}.cava-store .cava-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+
+.cava-store .cava-package-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;min-height:44px;border-bottom:1px solid #ac854a;font-size:14px;line-height:1.5;text-decoration:none}
+.cava-store .cava-event-terms{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1300px;margin:36px auto 0;border-top:1px solid #d6c9bd;padding-top:28px}
+.cava-store .cava-event-terms h3{font:24px Georgia,serif;margin:0 0 12px}
+.cava-store .cava-event-terms p{margin:0;font-size:15px}
+.cava-store .cava-event-terms details{grid-column:1/-1}
+.cava-store .cava-event-terms summary{min-height:44px;align-items:center;justify-content:flex-start;gap:12px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.cava-store .cava-event-request{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;max-width:1300px;margin:48px auto 0;padding:36px;background:#fff;scroll-margin-top:24px}
+.cava-store .cava-event-request h3{font:32px/1.2 Georgia,serif;margin:12px 0 20px}
+.cava-store .cava-event-request .cava-request-note{font-size:14px;color:#66594e}
+.cava-store .cava-event-request form{min-width:0}
+.cava-store .cava-event-request label{display:block;font:14px/1.5 Arial,sans-serif;letter-spacing:0;text-transform:none;margin:0 0 6px;color:#30251e}
+.cava-store .cava-event-request input,.cava-store .cava-event-request select,.cava-store .cava-event-request textarea{display:block;width:100%;min-width:0;max-width:100%;min-height:48px;padding:12px;border:1px solid #a99a8c;border-radius:0;font:16px/1.5 Arial,sans-serif;color:#30251e;background:white;margin:0 0 16px}
+.cava-store .cava-request-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.cava-store .cava-event-estimate{background:#f5f1eb;padding:18px;margin-top:8px}
+.cava-store .cava-event-estimate>span{display:flex;justify-content:space-between;gap:16px;margin-bottom:10px;font-size:14px}
+.cava-store .cava-event-estimate strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cava-store .cava-event-estimate small{display:block;font-size:12px;line-height:1.6}
+.cava-store .cava-request-result{margin-top:24px}
+.cava-store .cava-request-result p{font-size:14px}
+@media(max-width:760px){.cava-store .cava-event-terms{grid-template-columns:1fr}.cava-store .cava-event-request{grid-template-columns:1fr;gap:20px;padding:24px 18px;margin-top:32px}.cava-store .cava-event-request h3{font-size:28px}.cava-store .cava-request-fields{grid-template-columns:1fr;gap:0}.cava-store .cava-event-estimate>span{flex-wrap:wrap;gap:4px 12px}}
+.cava-store .cava-events h1,.cava-store .cava-event-gallery h1{margin:14px 0 20px}
+.cava-store .cava-package-tabs{display:none}
+@media(max-width:760px){
+ .cava-store .cava-package-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:16px}
+ .cava-store .cava-package-tabs button{min-width:0;min-height:60px;padding:10px 6px;border:1px solid #c8b9aa;background:white;color:#30251e;font-size:14px;line-height:1.4}
+ .cava-store .cava-package-tabs button[aria-pressed=true]{background:#3a241d;color:white;border-color:#3a241d}
+ .cava-store .cava-event-packages article:not(.selected){display:none}
+}
+.cava-store .cava-events .cava-book-help{font-size:14px;max-width:530px;margin:14px auto 0}
+.cava-store .cava-book-contact{margin-top:8px}
+.cava-store .cava-request-disclosure{max-width:1300px;margin:32px auto 0;border-top:1px solid #d6c9bd}
+.cava-store .cava-request-disclosure>summary{min-height:56px;padding:16px 0;font:16px/1.5 var(--cava-font);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cava-store .cava-request-disclosure>summary::after{content:'+';font-size:24px}
+.cava-store .cava-request-disclosure[open]>summary::after{content:'−'}
+.cava-store .cava-request-disclosure .cava-event-request{margin-top:0}

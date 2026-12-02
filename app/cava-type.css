@@ -1,0 +1,23 @@
+/* Approved October 22: SF Pro via Apple's native system font; no font files shipped.
+   Three text sizes: 14px supporting copy, 16px reading/controls, 32px headings. */
+.cava-store{--cava-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;--cava-small:14px;--cava-body:16px;--cava-heading:32px;font-family:var(--cava-font);font-size:var(--cava-body);line-height:1.5}
+.cava-store :is(h1,h2,h3,h4,p,a,button,input,select,textarea,label,summary,table,small,b,strong,span,dt,dd){font-family:var(--cava-font)}
+.cava-store :is(h1,h2),.cava-store .cava-events h2,.cava-store .cava-event-gallery h2,.cava-store .cava-event-request h3,.cava-store .hat-modal :is(h2,.hat-review h2){font-family:var(--cava-font);font-size:var(--cava-heading);font-weight:400;line-height:1.2;letter-spacing:-.02em}
+.cava-store :is(h3,h4),.cava-store .cava-event-packages h3,.cava-store .cava-event-terms h3,.cava-store .hat-modal .hat-option-section>h3{font-family:var(--cava-font);font-size:var(--cava-body);font-weight:600;line-height:1.5;letter-spacing:0}
+.cava-store p,.cava-store .cava-events p,.cava-store .cava-event-gallery p,.cava-store .hat-review p{font-size:var(--cava-body);line-height:1.6}
+.cava-store :is(button,input,select,textarea),.cava-store .hat-modal :is(button,input,select,textarea),.cava-store .cava-product-name{font-family:var(--cava-font);font-size:var(--cava-body);line-height:1.5}
+.cava-store :is(.cava-eyebrow,.catalog-note,.cava-topbar,.cava-product-swatch,.cava-text-button),.cava-store .cava-header button,.cava-store .cava-quick-links a,.cava-store .cava-footer :is(a,button,b,small),.cava-store .cava-filters :is(button,label),.cava-store .cava-events :is(.cava-eyebrow,.cava-event-note),.cava-store .cava-event-request :is(label,small,.cava-request-note),.cava-store .cava-event-estimate>span,.cava-store .cava-request-result p,.cava-store .cava-bag article p{font-size:var(--cava-small);line-height:1.5}
+.cava-store .hat-modal :is(.hat-choice span,.hat-layer-tray>button,.hat-selected-name,.hat-hint),.cava-store .hat-modal .hat-option-section :is(p,label,h3 span,label span),.cava-store .hat-modal .hat-options-intro p,.cava-store .hat-modal .hat-modal-head>span,.cava-store .hat-modal .hat-preview-toolbar button{font-size:var(--cava-small);line-height:1.5}
+.cava-store .hat-modal .hat-preview-toolbar strong{font-size:var(--cava-body);font-weight:600}
+.cava-store .hat-modal .hat-adjustments button{font-size:var(--cava-body)}
+.cava-store .hat-modal .hat-primary{font-size:var(--cava-body)!important}
+.cava-store .hat-modal .hat-brand{font-family:var(--cava-font)}
+.cava-store .hat-modal :is(.review-eyebrow,.hat-review dl>div){font-size:var(--cava-small)!important}
+.cava-store .hat-modal .hat-option-section>h3 button{font-size:var(--cava-small)}
+.cava-store .hat-modal .hat-adjustments button:last-child{font-size:var(--cava-small)}
+.cava-store .cava-event-packages :is(table,thead th){font-size:var(--cava-small)}
+.cava-store .cava-collection-toolbar,.cava-store .cava-collection-toolbar :is(button,select){font-size:var(--cava-small)}
+.cava-store .cava-how h3,.cava-store .cava-bag h3{font-size:var(--cava-body)}
+.cava-store .cava-how article>span{font-size:var(--cava-heading);font-family:var(--cava-font)}
+.cava-store .cava-footer p{font-style:normal}
+@media(max-width:760px){.cava-store :is(h1,h2),.cava-store .cava-events h2,.cava-store .cava-event-gallery h2,.cava-store .cava-event-request h3,.cava-store .hat-modal h2{font-size:var(--cava-heading)}}

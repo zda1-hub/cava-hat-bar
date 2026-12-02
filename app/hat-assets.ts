@@ -1,5 +1,6 @@
+import {currentHatRenders} from './hat-products';
 const cowboyAsset = (file: string) => `/cowboy-renderings/${file}`;
-export const cowboyHatRenders: Record<string, Record<string, string>> = {
+export const legacyHatRenders: Record<string, Record<string, string>> = {
   Fitted: { "Bone Cattleman": cowboyAsset("1db8kg.png"), "Dark Brown Cattleman": cowboyAsset("1dcn5c.png"), "Mint Cattleman": cowboyAsset("1d9a1s.png"), "Fuchsia Cattleman": cowboyAsset("1d8wm8.png"), "Soft Pink Cattleman": cowboyAsset("1d8pwg.png"), "Red Cattleman": cowboyAsset("1d93c0.png"), "Turquoise Cattleman": cowboyAsset("2f170001-07a6-49bf-82b8-967d685b475a.png"), "Purple Cattleman": cowboyAsset("2cc85e74-dbe2-48ec-aab0-932b42873158.png"), "White Cattleman": cowboyAsset("d37be2d6-2538-4952-a322-5a7ae7354c20.png"), "Sage Green Cattleman": cowboyAsset("f19f6020-3019-4f32-9900-b61dbeeea71e.png") },
   Adjustable: { "White Cowboy Adjustable": cowboyAsset("1dbiuo.png"), "Red Cowboy Adjustable": cowboyAsset("1dbc4w.png"), "Beige Cowboy Adjustable": cowboyAsset("1daypc.png"), "Mocha Cowboy Adjustable": cowboyAsset("1db5f4.png"), "Black Cowboy Adjustable": cowboyAsset("1dbsxc.png"), "Pink Cowboy Adjustable": cowboyAsset("1da7mo.png") },
   "Tear Drop": { "Dark Brown TD Cowboy": cowboyAsset("1dbfa8.png"), "Mocha TD Cowboy": cowboyAsset("1dbm00.png"), "Black TD Cowboy": cowboyAsset("1dcgfk.png") },
@@ -13,3 +14,5 @@ export const layeredBandAssets: Record<string, string> = { "Gold Chain": cowboyA
 export const featherAssets: Record<string, string> = { Pheasant: cowboyAsset("66ac111a0dab153a92aa512d.png"), "Small Brown Feather": cowboyAsset("66ac111e26478cae640bb813.png"), Peacock: cowboyAsset("66ac11220dab153a92aa51c4.png"), White: cowboyAsset("66ac112626478cae640bbae7.png"), "Pheasant Turq.": cowboyAsset("5rw54k.png"), "Spotted Turq.": cowboyAsset("5rwbuc.png"), Brown: cowboyAsset("5rwik4.png"), Cream: cowboyAsset("5rwp9w.png"), "Brown Turq.": cowboyAsset("5rwvzo.png"), "Light Brown Turq.": cowboyAsset("5rx2pg.png") };
 export const charmAssets: Record<string, string> = { "Gold Horseshoe": cowboyAsset("9z5dtj.png"), "Silver Horseshoe": cowboyAsset("9z573r.png"), "Gold Cactus": cowboyAsset("9z4m5j.png"), "Silver Cactus": cowboyAsset("9z4svb.png"), "Gold Cowboy Boot": cowboyAsset("9z4co7.png"), "Gold Heart": cowboyAsset("9z4ppz.png"), Moon: cowboyAsset("9z5kjb.png"), Star: cowboyAsset("9z5xl3.png"), "Gold Snake": cowboyAsset("9z6b0n.png"), "Silver Snake": cowboyAsset("9z6hqf.png") };
 
+
+export const cowboyHatRenders = {...legacyHatRenders,...currentHatRenders};

@@ -11,7 +11,12 @@
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "dev:pages": "vite --config vite.pages.config.ts",
+    "build:pages": "vite build --config vite.pages.config.ts",
+    "typecheck:storefront": "tsc -p tsconfig.storefront.json",
+    "test:cava": "tsx --test tests/pricing-and-designs.test.ts && node --test tests/cava-assets.test.mjs",
+    "verify:assets": "node scripts/verify-final-assets.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false
+  },
+  "include": [
+    "next-env.d.ts",
+    "app/**/*.tsx",
+    "app/hat-assets.ts",
+    "app/pricing.ts",
+    "app/saved-designs.ts",
+    "app/asset-path.ts",
+    "pages/**/*",
+    "vite.pages.config.ts",
+    "tests/pricing-and-designs.test.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "dist-pages",
+    "db",
+    "worker",
+    "examples"
+  ]
+}

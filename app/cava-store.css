@@ -4,3 +4,79 @@
 .cava-store .hat-modal .hat-primary{color:white}.hat-piece-art{position:absolute;pointer-events:none;transform-origin:center}.hat-piece-art>img{width:100%;height:100%;display:block;pointer-events:none}.cava-store .hat-layer-tray>button.active,.cava-store .hat-sizes button.active{color:white}.cava-store .hat-modal label{letter-spacing:normal}.cava-store .hat-option-section select{letter-spacing:normal;text-transform:none}.cava-store summary{font-family:Arial,sans-serif}.cava-store .cava-filters label{justify-content:flex-start;letter-spacing:normal;text-transform:none}
 @media(max-width:760px){.cava-store .hat-preview{height:60%;padding:8px 12px}.cava-store .hat-options{height:40%}.cava-store .hat-stage{width:min(100%,39dvh)}.cava-store .hat-stage-wrap.zoomed .hat-stage{width:min(115%,47dvh)}.cava-store .hat-layer-tray{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;flex-shrink:0;min-height:42px;padding:5px 0}.cava-store .hat-layer-tray button{white-space:nowrap;font-size:13px;padding:7px 9px}.cava-store .hat-adjustments{flex-wrap:nowrap;min-height:32px;flex-shrink:0}.cava-store .hat-adjustments b{display:none}.cava-store .hat-preview>.hat-primary{flex-shrink:0}.cava-store .hat-hint{font-size:12px}.cava-store .hat-modal-head{flex-shrink:0}}
 .cava-store .cava-footer,.cava-store .cava-footer a,.cava-store .cava-footer button,.cava-store .cava-footer p,.cava-store .cava-footer b,.cava-store .cava-footer small{color:#30251e}
+
+/* Scoped usability improvements; preserve the approved storefront identity. */
+.cava-store{--cava-ink:#30251e;--cava-brown:#3a241d;--cava-gold:#ac854a}
+.cava-store .cava-quick-links{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid #e7ded5}
+.cava-store .cava-quick-links a{display:inline-flex;align-items:center;gap:16px;min-height:44px;font-size:14px;text-decoration:none}
+.cava-store .cava-solid{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;max-width:100%;height:auto;line-height:1.5;white-space:normal}
+.cava-store :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid #98733e;outline-offset:3px}
+.cava-store .cava-header button{min-height:44px}
+.cava-store .cava-menu>button{display:flex;align-items:center;gap:10px}
+.cava-store .cava-menu>button span{margin-left:0}
+.cava-store .cava-close{width:44px;height:44px;display:grid;place-items:center;padding:0}
+.cava-store .cava-bag article>div{min-width:0;overflow-wrap:anywhere}
+.cava-store .cava-bag article button,.cava-store .cava-text-button{min-height:44px}
+.cava-store .cava-storage-error{padding:16px;background:#f8e9df;color:#7b321d;font-size:14px}
+.cava-store .cava-bag :is(h3,p){overflow-wrap:anywhere}
+.cava-store .cava-collection-toolbar{flex-wrap:wrap}
+.cava-store .cava-collection-toolbar button{min-height:44px}
+@media(max-width:1000px) and (min-width:761px){.cava-store .cava-navigation nav{gap:10px}.cava-store .cava-menu>button{font-size:11px;gap:5px}}
+@media(max-width:760px){.cava-store .cava-quick-links{gap:8px 24px;padding:8px 16px}.cava-store .cava-quick-links a{font-size:13px}.cava-store .cava-collection{padding-top:32px}.cava-store .cava-collection h1{margin-bottom:28px}.cava-store .cava-collection-toolbar label{display:flex;align-items:center;gap:4px}.cava-store .cava-collection-toolbar select{min-height:44px}.cava-store .cava-product-dialog{padding-top:60px}.cava-store .cava-bag article{gap:14px}.cava-store .cava-bag article>img{width:80px;height:80px}.cava-store .cava-bag{padding:55px 20px 30px}}
+@media(prefers-reduced-motion:reduce){.cava-store *, .cava-store *::before,.cava-store *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.cava-store .cava-header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cava-store .cava-instagram{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;flex-shrink:0;color:inherit;text-decoration:none}
+.cava-store .cava-instagram svg{display:block;flex-shrink:0}
+.cava-store .cava-footer-social{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important}
+.cava-store .cava-view-nav{display:flex;justify-content:space-between;gap:20px;padding:16px 5%;border-bottom:1px solid #e7ded5;font-size:14px}
+.cava-store .cava-view-nav a{display:inline-flex;align-items:center;min-height:44px}
+.cava-store .cava-view-nav>span{display:flex;align-items:center;color:#66594e}
+.cava-store .cava-faq h1{text-align:center;margin:0 0 32px}
+.cava-store .cava-size h1,.cava-store .cava-story h1{margin:18px 0}
+.cava-store .cava-story{min-height:350px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+@media(max-width:1050px){
+ .cava-store .cava-menu-toggle{display:block}
+ .cava-store .cava-navigation nav{display:none;position:absolute;top:100%;left:0;right:0;background:#3a241d;padding:15px 24px;max-height:65dvh;overflow:auto}
+ .cava-store .cava-navigation nav.expanded{display:block}
+ .cava-store .cava-menu>button{width:100%;justify-content:space-between;padding:15px 0;font-size:14px}
+ .cava-store .cava-dropdown{position:static;box-shadow:none;min-width:0;padding:10px 15px}
+ .cava-store .cava-header{gap:8px;padding-inline:16px}
+ .cava-store .cava-header-actions{gap:4px}
+ .cava-store .cava-bag-button{padding:4px}
+}
+@media(max-width:420px){.cava-store .cava-quick-links{gap:16px}.cava-store .cava-quick-links a{gap:8px}.cava-store .cava-sort-label{display:none}.cava-store .cava-collection-toolbar select{width:120px;max-width:120px;letter-spacing:normal;padding-inline:4px}.cava-store .cava-collection-toolbar{gap:8px}.cava-store .cava-collection-toolbar label{margin-left:auto}}
+.cava-store h1[tabindex="-1"]:focus{outline:none}
+
+/* Direct navigation at every width: no menu or nested dropdowns. */
+.cava-store .cava-primary-nav{display:flex;align-items:center;justify-content:center;gap:20px;min-width:0}
+.cava-store .cava-primary-nav a,.cava-store .cava-primary-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 4px;border:0;border-bottom:2px solid transparent;background:none;color:#fff;font:400 14px/1.5 var(--cava-font);text-decoration:none;white-space:nowrap}
+.cava-store .cava-primary-nav [aria-current=page]{border-bottom-color:#c7a76b}
+.cava-store .cava-primary-nav a:hover,.cava-store .cava-primary-nav button:hover{border-bottom-color:#c7a76b}
+@media(max-width:850px){
+ .cava-store .cava-header{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:12px 20px 0}
+ .cava-store .cava-header>.cava-logo{grid-column:1;grid-row:1;justify-self:start}
+ .cava-store .cava-header .cava-logo .cava-brand-badge{width:64px;height:64px}
+ .cava-store .cava-header-actions{grid-column:2;grid-row:1;gap:8px}
+ .cava-store .cava-primary-nav{grid-column:1/-1;grid-row:2;gap:8px;justify-content:space-between;margin-top:10px;border-top:1px solid #ffffff24}
+ .cava-store .cava-primary-nav a,.cava-store .cava-primary-nav button{padding:12px 2px}
+ .cava-store .cava-collection{padding-top:28px}
+}
+@media(max-width:359px){.cava-store .cava-header{padding-inline:16px}.cava-store .cava-primary-nav{gap:4px}.cava-store .cava-primary-nav a,.cava-store .cava-primary-nav button{padding-inline:1px;font-size:14px}}
+.cava-store .cava-primary-nav{gap:12px}
+.cava-store .cava-primary-nav button,.cava-store .cava-primary-nav a{padding:12px 24px;min-height:48px;border:1px solid #b89c79}
+.cava-store .cava-primary-nav button{background:#e8d8ca;color:#3a241d;border-color:#e8d8ca}
+.cava-store .cava-primary-nav a:hover{background:#ffffff12}
+.cava-store .cava-primary-nav button:hover{background:#f5ece4}
+.cava-store .cava-collection h1{margin-bottom:12px}
+.cava-store .cava-shop-intro{text-align:center;margin:0 0 32px;color:#66594e}
+@media(max-width:850px){.cava-store .cava-primary-nav{display:grid;grid-template-columns:1fr 1fr;padding-block:12px;gap:10px}.cava-store .cava-primary-nav a,.cava-store .cava-primary-nav button{padding:12px 8px;min-width:0}.cava-store .cava-shop-intro{margin-bottom:24px;font-size:14px}}
+.cava-store .cava-product-photo{aspect-ratio:1;background:#f8f6f2}
+.cava-store .cava-product-photo img{object-fit:contain;padding:18px}
+.cava-store .cava-product-dialog>div>img{background:#f8f6f2;padding:16px}
+
+.cava-retail-prices{margin-bottom:24px;border-block:1px solid #ded5ca;padding:12px 0}.cava-retail-prices summary{min-height:44px;cursor:pointer}.cava-retail-prices table{width:100%;max-width:650px;border-collapse:collapse}.cava-retail-prices th,.cava-retail-prices td{text-align:left;padding:12px;border-bottom:1px solid #ded5ca}.cava-retail-prices p{max-width:850px}@media(min-width:761px){.cava-collection-toolbar>button{display:none}}@media(max-width:760px){.cava-footer a,.cava-footer button{min-height:44px;display:inline-flex;align-items:center}}
+
+.cava-store .hat-modal .hat-layer-tray>p{grid-column:1/-1}
+
+.cava-inquiry-form{margin-top:24px;padding-top:24px;border-top:1px solid #ded5ca}.cava-inquiry-form label{display:block;margin-block:14px}.cava-inquiry-form input{display:block;box-sizing:border-box;width:100%;min-height:48px;border:1px solid #a99a8b;padding:12px;font:inherit;margin-top:6px}.cava-inquiry-form .cava-honeypot{display:none}.cava-inquiry-form p{font-size:14px;line-height:1.5}

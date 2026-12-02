@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./builder-overrides.css";
 import "./store-overrides.css";
@@ -8,19 +7,10 @@ import "./simple-builder.css";
 import "./rancher-placeholder.css";
 import "./reference-customizer.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Cava Hat Bar — Make it yours.",
-  description: "Build a one-of-a-kind hat with Cava Hat Bar. Shop premade styles or design your own virtual hat bar experience.",
+  title: "Cava Hat Bar | Custom Hats & Tucson Events",
+  description: "Explore Cava Hat Bar’s custom hats and Tucson event packages for weddings, private events, and pop-ups. Development preview; online orders are not live.",
+  robots: {index: false, follow: false},
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
@@ -35,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className="antialiased"
       >
         {children}
       </body>
