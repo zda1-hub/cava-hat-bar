@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { cowboyHatRenders, baseBandAssets, layeredBandAssets, featherAssets, charmAssets } from "./hat-assets";
+import { cowboyHatRenders, baseBandAssets, layeredBandAssets, featherAssets } from "./hat-assets";
 import "./hat-editor.css";
 import BrandLogo from './brand-logo';
 import {assetPath, isAlignedArtwork} from './asset-path';
 import {retailBasePrices as amounts, designTotal, hasRetailPrice} from './pricing';
 import {useDialogFocus} from './modal';
 import {currentHatRenders} from './hat-products';
+import {catalogCharms,catalogPins} from './catalog-accessories';
 import {placeArtwork} from './hat-placement';
 
 export type Piece = { id: string; label: string; name: string; src?: string; text?: string; x: number; y: number; angle: number; scale: number; kind: string };
@@ -26,7 +27,7 @@ function raster(src: string, kind: string): Promise<Raster> {
         const canvas = document.createElement("canvas"); canvas.width = canvas.height = 1000;
         const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
         if (!isAlignedArtwork(src) && kind === "feather") { ctx.translate(650,430); ctx.rotate(51.332*Math.PI/180); ctx.scale(.45,.45); ctx.translate(-500,-500); }
-        if (!isAlignedArtwork(src) && kind === "charm") { ctx.translate(740,590); ctx.scale(.068,.068); ctx.translate(-500,-500); }
+        if (!src.startsWith('/catalog-accessories/') && !isAlignedArtwork(src) && kind === "charm") { ctx.translate(740,590); ctx.scale(.068,.068); ctx.translate(-500,-500); }
         ctx.drawImage(image,0,0,1000,1000);
         ctx.setTransform(1,0,0,1,0,0);
         const bytes = ctx.getImageData(0,0,1000,1000).data;
@@ -68,9 +69,9 @@ function PieceView({piece,active,onSelect,onChange,onBegin,shape,color}:{color:s
   if(error)return <span role="alert" className="art-error">{piece.name} could not load. Choose it again.</span>;
   if(!piece.text&&!art)return null;
   const position={left:`${box.x+piece.x}%`,top:`${box.y+piece.y}%`,width:`${box.w}%`,height:`${box.h}%`,transform:`rotate(${piece.angle}deg) scale(${piece.scale})`};
-  const layer=piece.kind==='feather'?2:piece.kind==='charm'||piece.text?8:piece.id==='two'?6:piece.id==='one'?5:4;
+  const layer=piece.kind==='feather'?2:(piece.kind==='charm'||piece.kind==='pin')||piece.text?8:piece.id==='two'?6:piece.id==='one'?5:4;
   return <><div className="hat-piece-art" style={{...position,zIndex:layer}}>{piece.text?<span className="hat-brand">{piece.text}</span>:<img src={art!.url} draggable={false} alt={piece.name}/>}</div><div className={`hat-piece ${active?'selected':''}`} data-piece={piece.id} role="button" aria-label={`Move ${piece.label}: ${piece.name}`} tabIndex={0}
-    style={{left:`${box.x+piece.x}%`,top:`${box.y+piece.y}%`,width:`${box.w}%`,height:`${box.h}%`,transform:`rotate(${piece.angle}deg) scale(${piece.scale})`,zIndex:active?20:piece.kind==='feather'?2:piece.kind==='charm'||piece.text?8:piece.id==='two'?6:piece.id==='one'?5:4}}
+    style={{left:`${box.x+piece.x}%`,top:`${box.y+piece.y}%`,width:`${box.w}%`,height:`${box.h}%`,transform:`rotate(${piece.angle}deg) scale(${piece.scale})`,zIndex:active?20:piece.kind==='feather'?2:(piece.kind==='charm'||piece.kind==='pin')||piece.text?8:piece.id==='two'?6:piece.id==='one'?5:4}}
     onPointerDown={begin} onPointerMove={move} onPointerUp={()=>{gesture.current=null}} onPointerCancel={()=>{gesture.current=null}} onLostPointerCapture={()=>{gesture.current=null}}
     onFocus={onSelect} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onSelect();return}const d:Record<string,[number,number]>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};if(d[e.key]){e.preventDefault();onBegin();onChange({x:piece.x+d[e.key][0]*(e.shiftKey?2:.3),y:piece.y+d[e.key][1]*(e.shiftKey?2:.3)})}}}>
     {active&&<><div aria-hidden="true" className="piece-rotate" onPointerDown={e=>begin(e,'rotate')}><EditIcon name="rotate"/></div><div aria-hidden="true" className="piece-resize" onPointerDown={e=>begin(e,'scale')}><EditIcon name="resize"/></div></>}
@@ -83,6 +84,7 @@ function ImageChoice({name,src,selected,onClick,kind=''}:{name:string;src?:strin
 export default function HatEditor({onClose,onSave,initial}:{onClose:()=>void;onSave:(d:HatDesign)=>void;initial?:HatDesign}) {
  const [shape,setShape]=useState(initial?.shape??'Wool Cowboy'),[color,setColor]=useState(initial?.color??'Brown'),[size,setSize]=useState(initial?.size??'M');
  const [pieces,setPieces]=useState<Piece[]>(initial?.pieces??[]),[active,setActive]=useState<string|null>(null),[history,setHistory]=useState<Piece[][]>([]),[notes,setNotes]=useState(initial?.notes??''),[tie,setTie]=useState(initial?.tie??'Back'),[review,setReview]=useState(false),[zoom,setZoom]=useState(false),[sizeChart,setSizeChart]=useState(false);
+ const [accessorySlot,setAccessorySlot]=useState('charm'),[accessoryCategory,setAccessoryCategory]=useState<'charms'|'pins'>('charms');
  const [packageName,setPackageName]=useState(initial?.packageName??'Classic');
  const current=pieces.find(p=>p.id===active); const total=designTotal(shape,pieces,packageName); const pricePending=!hasRetailPrice(shape);
  const remember=()=>setHistory(h=>[...h.slice(-29),pieces]);
@@ -100,7 +102,7 @@ export default function HatEditor({onClose,onSave,initial}:{onClose:()=>void;onS
    next.y=Math.max(4+halfH-cy,Math.min(96-halfH-cy,next.y));
    return next;
  }));
- const choose=(id:string,label:string,name:string,src:string|undefined,kind:string,text?:string)=>{remember();if(name==='None'||text===''){setPieces(ps=>ps.filter(p=>p.id!==id));if(active===id)setActive(null);return}setPieces(ps=>{const old=ps.find(p=>p.id===id);return [...ps.filter(p=>p.id!==id),{id,label,name,src,kind,text,x:old?.x??0,y:old?.y??0,angle:old?.angle??0,scale:old?.scale??1}]});setActive(id)};
+ const choose=(id:string,label:string,name:string,src:string|undefined,kind:string,text?:string)=>{remember();if(name==='None'||text===''){setPieces(ps=>ps.filter(p=>p.id!==id));if(active===id)setActive(null);return}setPieces(ps=>{const old=ps.find(p=>p.id===id);return [...ps.filter(p=>p.id!==id),{id,label,name,src,kind,text,x:old?.x??(id==='accessory2'?-10:id==='accessory3'?-20:0),y:old?.y??0,angle:old?.angle??0,scale:old?.scale??1}]});setActive(id)};
  const dialogRef=useDialogFocus(()=>review?setReview(false):onClose());
  const reviewRef=useRef<HTMLDivElement>(null);
  useEffect(()=>{if(review)reviewRef.current?.querySelector<HTMLButtonElement>('button')?.focus()},[review]);
@@ -111,7 +113,7 @@ export default function HatEditor({onClose,onSave,initial}:{onClose:()=>void;onS
   <div className="hat-editor-layout" inert={review}><section className="hat-preview">
    <div className="hat-preview-toolbar"><button aria-label="Zoom hat" aria-pressed={zoom} onClick={()=>setZoom(!zoom)}>{zoom?'−':'+'}</button><button disabled={!history.length} onClick={()=>{setPieces(history[history.length-1]);setHistory(h=>h.slice(0,-1))}}>↶ Undo</button><button disabled={!pieces.length} onClick={()=>{remember();setPieces([]);setActive(null)}}>Start over</button><strong>{pricePending?'Hat price on request':`$${total}.00`}</strong></div>
    <div className={`hat-stage-wrap ${zoom?'zoomed':''}`}><div className="hat-stage" data-tone={color==='Ivory'||color==='Beige'||color==='Caramel'?'light':'dark'} onPointerDown={()=>setActive(null)}><img className="hat-photo" src={assetPath(cowboyHatRenders[shape][color])} alt={`${color} hat`} draggable={false}/>{pieces.map(piece=><PieceView key={piece.id} shape={shape} color={color} piece={piece} active={active===piece.id} onSelect={()=>setActive(piece.id)} onBegin={remember} onChange={p=>update(piece.id,p)}/>)}</div></div>
-   <div className="hat-layer-tray" aria-label="Select a piece to edit">{pieces.length===0?<p>Add your first band to begin.</p>:pieces.map(p=><button key={p.id} className={active===p.id?'active':''} aria-pressed={active===p.id} onClick={()=>setActive(p.id)}>{p.label}</button>)}</div>
+   {pieces.length>0&&<label className="hat-mobile-layer-picker">Edit a detail<select aria-label="Select detail to edit" value={active??''} onChange={e=>setActive(e.target.value||null)}><option value="">Choose a detail</option>{pieces.map(p=><option key={p.id} value={p.id}>{p.label}: {p.name}</option>)}</select></label>}<div className="hat-layer-tray" aria-label="Select a piece to edit">{pieces.length===0?<p>Add your first band to begin.</p>:pieces.map(p=><button key={p.id} className={active===p.id?'active':''} aria-pressed={active===p.id} onClick={()=>setActive(p.id)}>{p.label}</button>)}</div>
    {current?<><p className="hat-selected-name" aria-live="polite">Editing {current.label}: {current.name}</p><div className="hat-adjustments"><b>{current.label}</b><button aria-label="Move selected piece left" onClick={()=>{remember();update(current.id,{x:current.x-1})}}><EditIcon name="left"/></button><button aria-label="Move selected piece up" onClick={()=>{remember();update(current.id,{y:current.y-1})}}><EditIcon name="up"/></button><button aria-label="Move selected piece down" onClick={()=>{remember();update(current.id,{y:current.y+1})}}><EditIcon name="down"/></button><button aria-label="Move selected piece right" onClick={()=>{remember();update(current.id,{x:current.x+1})}}><EditIcon name="right"/></button><button aria-label="Rotate selected piece clockwise" onClick={()=>{remember();update(current.id,{angle:current.angle+15})}}><EditIcon name="rotate"/></button><button aria-label="Make selected piece smaller" disabled={current.scale<=.3} onClick={()=>{remember();update(current.id,{scale:Math.max(.3,current.scale-.1)})}}><EditIcon name="minus"/></button><button aria-label="Make selected piece larger" disabled={current.scale>=2} onClick={()=>{remember();update(current.id,{scale:Math.min(2,current.scale+.1)})}}><EditIcon name="plus"/></button><button onClick={()=>{remember();setPieces(ps=>ps.filter(p=>p.id!==current.id));setActive(null)}}>Remove</button></div></>:<p className="hat-hint">Select a piece to move, rotate, or resize it.</p>}
    <button className="hat-primary" onClick={()=>setReview(true)}>Review your hat <span>{pricePending?'Extras ':''}${total}.00 →</span></button>
   </section><section className="hat-options">
@@ -122,7 +124,7 @@ export default function HatEditor({onClose,onSave,initial}:{onClose:()=>void;onS
    <section className="hat-option-section"><label htmlFor="hat-tie">Band tie placement</label><select id="hat-tie" value={tie} onChange={e=>setTie(e.target.value)}><option>Back</option><option>Side</option></select><p>Tie placement is recorded with your design; the photo shows the original tie.</p></section>
    {grid('feather','Feather',featherAssets,'feather')}
    <section className="hat-option-section"><label htmlFor="hat-branding">Branding <span>{pricePending?'+$12':'Included in package'}</span></label><input id="hat-branding" placeholder="Your initials" maxLength={5} value={pieces.find(p=>p.id==='branding')?.text??''} onChange={e=>choose('branding','Branding',e.target.value,undefined,'branding',e.target.value.replace(/[^a-z]/gi,'').toUpperCase())}/><p>Up to five letters in one placement. Preview color adjusts for visibility; Cava confirms the final branding finish.</p></section>
-   {grid('charm','Charm',charmAssets,'charm')}
+   <section className="hat-option-section hat-catalog-accessories"><h3>Charms &amp; pins <span>$7 beyond package</span></h3><p>Numbers match Cava’s catalog. Accessories share your package allowance with feathers. Choose a slot, then a charm or pin.</p><div className="hat-accessory-slots" role="group" aria-label="Accessory placement">{['charm','accessory2','accessory3'].map((id,i)=><button key={id} aria-pressed={accessorySlot===id} onClick={()=>setAccessorySlot(id)}>Accessory {i+1}<small>{pieces.find(p=>p.id===id)?.name??'None'}</small></button>)}</div><div className="hat-accessory-tabs" role="group" aria-label="Accessory collection"><button aria-pressed={accessoryCategory==='charms'} onClick={()=>setAccessoryCategory('charms')}>Charms (32)</button><button aria-pressed={accessoryCategory==='pins'} onClick={()=>setAccessoryCategory('pins')}>Pins (23)</button></div><div className="hat-choice-grid hat-catalog-grid"><ImageChoice name="None" selected={!pieces.some(p=>p.id===accessorySlot)} onClick={()=>choose(accessorySlot,`Accessory ${['charm','accessory2','accessory3'].indexOf(accessorySlot)+1}`,'None',undefined,'charm')}/>{Object.entries(accessoryCategory==='charms'?catalogCharms:catalogPins).map(([name,src])=><ImageChoice key={name} name={name} src={src} selected={pieces.some(p=>p.id===accessorySlot&&p.src===src)} onClick={()=>choose(accessorySlot,`Accessory ${['charm','accessory2','accessory3'].indexOf(accessorySlot)+1}`,name,src,accessoryCategory==='pins'?'pin':'charm')}/>)}</div></section>
    <section className="hat-option-section"><h3>Hat size <button onClick={()=>setSizeChart(!sizeChart)}>Size chart</button></h3><div className="hat-sizes">{['S','M','L'].map(s=><button key={s} className={size===s?'active':''} aria-pressed={size===s} onClick={()=>setSize(s)}>{s}</button>)}</div>{sizeChart&&<table><thead><tr><th>Size</th><th>Head circumference</th></tr></thead><tbody><tr><td>S</td><td>21⅝–22 inches</td></tr><tr><td>M</td><td>22¼–22¾ inches</td></tr><tr><td>L</td><td>23–23½ inches</td></tr></tbody></table>}</section>
    <section className="hat-option-section"><label htmlFor="hat-notes">Final details</label><textarea id="hat-notes" placeholder="Anything we should know about your hat?" maxLength={1000} value={notes} onChange={e=>setNotes(e.target.value)}/></section>
   </section></div>

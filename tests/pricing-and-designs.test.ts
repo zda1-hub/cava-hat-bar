@@ -97,3 +97,17 @@ test('individual packages include their allowances and charge only extras',()=>{
 });
 
  test('email inquiries use the owner address and safely encode selections',async()=>{const {emailInquiry,hatInquiry}=await import('../app/contact');const uri=emailInquiry('Hat & event','Notes: A&B\nDate: tomorrow');assert.ok(uri.startsWith('mailto:cavahatbar@gmail.com?'));const params=new URLSearchParams(uri.split('?')[1]);assert.equal(params.get('subject'),'Hat & event');assert.equal(params.get('body'),'Notes: A&B\nDate: tomorrow');assert.ok(hatInquiry([]).includes('Preferred contact'));});
+
+test('all numbered catalog accessories exist, reopen, and share package allowances',async()=>{
+ const {catalogCharms,catalogPins}=await import('../app/catalog-accessories');
+ assert.equal(Object.keys(catalogCharms).length,32);assert.equal(Object.keys(catalogPins).length,23);
+ for(const [name,src] of Object.entries({...catalogCharms,...catalogPins})){
+  const bytes=await readFile(new URL(`../public${src}`,import.meta.url));assert.equal(bytes.subarray(1,4).toString(),'PNG');assert.equal(bytes[25],6);
+  const piece={id:'accessory2',kind:name.startsWith('Pin')?'pin':'charm',name,label:'Accessory 2',src,x:-10,y:0,scale:.8,angle:15};
+  const raw={...item,design:{...design,shape:'Suede Cowboy',color:'Caramel',packageName:'Signature',pieces:[piece]}};
+  assert.deepEqual(readSavedBag(JSON.stringify([raw]))[0].design?.pieces,[piece]);
+ }
+ const a=[{id:'feather',kind:'feather'},{id:'charm',kind:'charm'},{id:'accessory2',kind:'pin'}];
+ assert.equal(designTotal('Suede Cowboy',a,'Classic'),71);assert.equal(designTotal('Suede Cowboy',a,'Signature'),77);assert.equal(designTotal('Suede Cowboy',a,'CAVA Reserve'),88);
+ assert.equal(designTotal('Suede Cowboy',[...a,{id:'accessory3',kind:'pin'}],'CAVA Reserve'),95);
+});

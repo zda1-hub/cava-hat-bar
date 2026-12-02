@@ -5,8 +5,8 @@ import {catalog, legacyCatalog} from './catalog';
 
 export type BagItem = {id: string; name: string; size: string; price: number; pricePending?: boolean; image: string; design?: HatDesign};
 const text = (value: unknown, max: number): value is string => typeof value === 'string' && value.length <= max;
-const kinds = new Set(['band', 'feather', 'charm', 'branding']);
-const ids = new Set(['base', 'basic2', 'basic3', 'one', 'two', 'feather', 'charm', 'branding']);
+const kinds = new Set(['band', 'feather', 'charm', 'pin', 'branding']);
+const ids = new Set(['base', 'basic2', 'basic3', 'one', 'two', 'feather', 'charm', 'accessory2', 'accessory3', 'branding']);
 export function readSavedBag(raw: string): BagItem[] {
   const parsed = JSON.parse(raw);
   const items = Array.isArray(parsed) ? parsed : parsed?.version === 1 ? parsed.items : null;
@@ -21,10 +21,10 @@ export function readSavedBag(raw: string): BagItem[] {
       return {...item, name: product.name, price: product.price??0, pricePending:product.price==null, image: product.image};
     }
     const d = {...item.design, pieces: Array.isArray(item.design.pieces) ? item.design.pieces.map(p => typeof p?.src === 'string' ? {...p, src: p.src.replace(/^\/?cava-hat-bar\//, '/')} : p) : item.design.pieces};
-    if (!cowboyHatRenders[d.shape]?.[d.color] || !['S', 'M', 'L'].includes(d.size) || !text(d.notes, 1000) || !['Back', 'Side'].includes(d.tie) || !Array.isArray(d.pieces) || d.pieces.length > 8) throw new Error('Invalid saved design');
+    if (!cowboyHatRenders[d.shape]?.[d.color] || !['S', 'M', 'L'].includes(d.size) || !text(d.notes, 1000) || !['Back', 'Side'].includes(d.tie) || !Array.isArray(d.pieces) || d.pieces.length > 10) throw new Error('Invalid saved design');
     const pieceIds = new Set<string>();
     for (const p of d.pieces) {
-      if (!p || !ids.has(p.id) || pieceIds.has(p.id) || !kinds.has(p.kind) || !text(p.label, 80) || !text(p.name, 100) || ![p.x, p.y, p.angle, p.scale].every(Number.isFinite) || p.scale < .3 || p.scale > 2 || Math.abs(p.x) > 100 || Math.abs(p.y) > 100 || (p.kind === 'branding' ? !text(p.text, 5) : !text(p.src, 300) || !/^\/(cowboy-renderings|cava-final)\/[\w.-]+\.(png|webp)$/i.test(p.src))) throw new Error('Invalid saved piece');
+      if (!p || !ids.has(p.id) || pieceIds.has(p.id) || !kinds.has(p.kind) || !text(p.label, 80) || !text(p.name, 100) || ![p.x, p.y, p.angle, p.scale].every(Number.isFinite) || p.scale < .3 || p.scale > 2 || Math.abs(p.x) > 100 || Math.abs(p.y) > 100 || (p.kind === 'branding' ? !text(p.text, 5) : !text(p.src, 300) || !/^\/(cowboy-renderings|cava-final|catalog-accessories)\/[\w.-]+\.(png|webp)$/i.test(p.src))) throw new Error('Invalid saved piece');
       pieceIds.add(p.id);
     }
     const total = designTotal(d.shape, d.pieces, d.packageName);

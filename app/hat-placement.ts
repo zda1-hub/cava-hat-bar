@@ -6,7 +6,7 @@ type Box = {x:number;y:number;w:number;h:number};
 export function placeArtwork(box:Box, kind:string, shape:string, color=''):Box {
   if (!Object.hasOwn(currentHatRenders,shape)) return box;
   if (kind==='branding') return {x:42,y:43,w:16,h:8};
-  const w=kind==='band'?48:kind==='feather'?24:5.4;
+  const w=kind==='band'?48:kind==='feather'?24:kind==='pin'?5.5:4.4;
   const h=box.h/box.w*w;
   const cx=kind==='band'?50:kind==='feather'?65:72;
   const bandY=shape==='Wool Cowboy'?(color==='Ivory'?62:60):shape==='Straw Cowboy'?64:shape==='Suede Fedora'?64:shape==='Suede Cowboy'?60:66;
