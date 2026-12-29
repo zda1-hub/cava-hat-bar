@@ -51,8 +51,8 @@ test('GitHub Pages saved asset IDs migrate without duplicated subdirectories', (
 });
 
 test('all supplied variants have matching product/editor images and no invented retail prices', async () => {
-  assert.equal(catalog.length,11);
-  assert.deepEqual(Object.keys(currentHatRenders),['Wool Cowboy','Straw Cowboy','Suede Fedora','Suede Sonoran','Suede Cowboy']);
+  assert.equal(catalog.length,9);
+  assert.deepEqual(Object.keys(currentHatRenders),['Wool Cowboy','Straw Cowboy','Suede Fedora','Suede Cowboy']);
   for(const p of catalog){
     assert.equal(p.price,p.material==='Suede'?57:p.material==='Wool'?148:null);
     assert.equal(p.worn,null);

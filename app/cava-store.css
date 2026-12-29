@@ -80,3 +80,32 @@
 .cava-store .hat-modal .hat-layer-tray>p{grid-column:1/-1}
 
 .cava-inquiry-form{margin-top:24px;padding-top:24px;border-top:1px solid #ded5ca}.cava-inquiry-form label{display:block;margin-block:14px}.cava-inquiry-form input{display:block;box-sizing:border-box;width:100%;min-height:48px;border:1px solid #a99a8b;padding:12px;font:inherit;margin-top:6px}.cava-inquiry-form .cava-honeypot{display:none}.cava-inquiry-form p{font-size:14px;line-height:1.5}
+
+.cava-store .cava-fit-guide { min-width: 0; }
+.cava-store .cava-fit-guide table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: center;
+}
+.cava-store .cava-fit-guide :is(th, td) {
+  padding: 8px;
+  border: 1px solid #d6c9bd;
+  text-align: center;
+}
+.cava-store .cava-fit-guide thead { background: #3a241d; color: #fff; }
+.cava-store .cava-fit-guide tbody tr:nth-child(even) { background: #f5f1eb; }
+.cava-store .cava-fit-guide p { margin: 12px 0 0; line-height: 1.5; }
+.cava-store .cava-product-fit { margin: 0 0 12px; }
+.cava-store .cava-product-fit summary {
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cava-store .hat-modal .hat-option-section h3 button[aria-controls="editor-size-guide"] {
+  min-height: 44px;
+}
+.cava-store #editor-size-guide:not([hidden]) { margin-top: 12px; }

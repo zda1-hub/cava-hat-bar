@@ -15,4 +15,5 @@ export const featherAssets: Record<string, string> = { Pheasant: cowboyAsset("66
 export const charmAssets: Record<string, string> = { "Gold Horseshoe": cowboyAsset("9z5dtj.png"), "Silver Horseshoe": cowboyAsset("9z573r.png"), "Gold Cactus": cowboyAsset("9z4m5j.png"), "Silver Cactus": cowboyAsset("9z4svb.png"), "Gold Cowboy Boot": cowboyAsset("9z4co7.png"), "Gold Heart": cowboyAsset("9z4ppz.png"), Moon: cowboyAsset("9z5kjb.png"), Star: cowboyAsset("9z5xl3.png"), "Gold Snake": cowboyAsset("9z6b0n.png"), "Silver Snake": cowboyAsset("9z6hqf.png") };
 
 
-export const cowboyHatRenders = {...legacyHatRenders,...currentHatRenders};
+// Retain discontinued designs for existing browser saves.
+export const cowboyHatRenders: Record<string, Record<string, string>> = {...legacyHatRenders, 'Suede Sonoran': {Beige:'/cava-final/suede-sonoran-beige.png', Brown:'/cava-final/suede-sonoran-brown.png'}, ...currentHatRenders};

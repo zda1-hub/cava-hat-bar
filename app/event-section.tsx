@@ -2,18 +2,9 @@ import InquiryForm from './inquiry-form';
 import {contactEmail,emailInquiry} from './contact';
 import {useEffect, useState} from 'react';
 import {eventQuantities, eventPackages, eventEstimate, eventTerms, money} from './pricing';
-import {assetPath} from './asset-path';
 import './event-section.css';
-const photos = [
-  {id: 0, width: 342, height: 512, alt: 'Guest wearing an ivory cowboy hat with a feather and a delicate gold band'},
-  {id: 7, width: 336, height: 448, alt: 'Ivory custom hat with pink bands, a feather, a playing card, and a horseshoe charm'},
-  {id: 3, width: 387, height: 457, alt: 'Brown hat styled with a gold band and a peacock feather'},
-  {id: 2, width: 808, height: 540, alt: 'Guest wearing a cream hat with layered pink fabric bands at the hat bar'},
-  {id: 9, width: 360, height: 480, alt: 'Hat bar display with ribbons, lace, charms, and western accessories'},
-  {id: 8, width: 288, height: 512, alt: 'Finished brown hat with tied lace bands at an outdoor evening event'},
-];
 
-export default function EventSection({galleryOnly = false}: {galleryOnly?: boolean}) {
+export default function EventSection() {
   const [collection, setCollection] = useState<string>(eventPackages[0].name);
   const [quantity, setQuantity] = useState('50');
   const [date, setDate] = useState('');
@@ -31,8 +22,7 @@ export default function EventSection({galleryOnly = false}: {galleryOnly?: boole
   const estimate = eventEstimate(collection, Number(quantity));
   const choosePackage = (name: string) => {setCollection(name); setSummary(''); setRequestOpen(true);};
   const requestText = () => `CAVA EVENT REQUEST\nCollection: ${collection}\nHats: ${quantity}\nDate: ${date}\nVenue / city: ${city.trim()}\n${estimate ? `Hat package estimate: ${money(estimate.total)}\n50% retainer estimate: ${money(estimate.retainer)}` : 'Package price: confirm with Cava'}\nTravel/logistics and final availability require a proposal.\nPlease confirm availability and final pricing.\nThis request does not reserve a date or make a payment.`;
-  return <>
-    {!galleryOnly && <>
+  return (
     <section className="cava-events" id="event-pricing" aria-labelledby="event-title">
       <div className="cava-event-intro">
         <p className="cava-eyebrow">WEDDINGS · PRIVATE EVENTS · POP-UPS</p>
@@ -67,13 +57,8 @@ export default function EventSection({galleryOnly = false}: {galleryOnly?: boole
           <button className="cava-solid" type="submit">Prepare event request <span aria-hidden="true">→</span></button>
           {formError && <p role="alert">{formError}</p>}
           {summary && <div className="cava-request-result"><label htmlFor="event-summary">Your request — ready to copy</label><textarea id="event-summary" rows={10} readOnly value={summary}/><button type="button" className="cava-text-button" onClick={async () => {try {await navigator.clipboard.writeText(summary); setCopyStatus('Copied. Send this to your Cava contact to request a proposal.');} catch {setCopyStatus('Copy unavailable. Select the text above and copy it manually.');}}}>Copy request</button><a className="cava-solid" href={emailInquiry('Event inquiry — Cava Hat Bar',summary)}>Open email request →</a><p>Email recipient: {contactEmail}. Press Send in your email app. If it does not open, copy the request and email it manually.</p><p role="status">{copyStatus || 'Nothing has been sent. Send this message to your Cava contact.'}</p></div>}
-        </form>{summary&&<InquiryForm subject="Event inquiry — Cava Hat Bar" message={summary}/>}
+        </form>{summary&&<InquiryForm subject="Event inquiry — Cava Hat Bar" message={summary} meetingOption/>}
       </section></details>
     </section>
-    </>}
-    {galleryOnly && <section className="cava-event-gallery" id="gallery" aria-labelledby="gallery-title">
-      <div className="cava-gallery-heading"><p className="cava-eyebrow">THE CAVA EXPERIENCE</p><h1 tabIndex={-1} id="gallery-title">Made personal. Worn your way.</h1><p>A few details, finished hats, and moments from the hat bar.</p></div>
-      <div className="cava-gallery-grid">{photos.map(photo => <figure key={photo.id}><img src={assetPath(`/event-gallery/hat-${photo.id}.jpg`)} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async"/></figure>)}</div>
-    </section>}
-  </>;
+  );
 }

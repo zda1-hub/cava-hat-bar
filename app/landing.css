@@ -1,0 +1,79 @@
+.cava-landing { background: #f8f5f0; color: #35241c; }
+.cava-landing-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: clamp(570px, 55vw, 740px);
+  background: #35241c;
+  color: #fffaf3;
+}
+.cava-hero-media,
+.cava-hero-media::after,
+.cava-hero-media :is(img, video) {
+  position: absolute;
+  inset: 0;
+}
+.cava-hero-media {
+  z-index: -1;
+  pointer-events: none;
+}
+.cava-hero-media :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 78%;
+}
+.cava-hero-media::after {
+  content: "";
+  background: linear-gradient(90deg, rgb(27 16 12 / 94%), rgb(27 16 12 / 79%) 39%, rgb(27 16 12 / 28%) 68%, rgb(27 16 12 / 10%));
+}
+.cava-store .cava-landing-copy .cava-eyebrow { color: inherit; }
+.cava-store .cava-landing-actions .cava-hero-create {
+  background: #f3e5d5;
+  border: 1px solid #f3e5d5;
+  padding: 16px 22px;
+  min-height: 48px;
+  font: inherit;
+  cursor: pointer;
+  color: #35241c;
+}
+.cava-store .cava-landing-actions .cava-landing-link {
+  color: inherit;
+  border-color: #dbc3ac;
+}
+.cava-store .cava-hero-playback {
+  position: absolute;
+  z-index: 1;
+  right: 20px;
+  bottom: 20px;
+  min-height: 44px;
+  padding: 8px 14px;
+  color: #fffaf3;
+  background: #30201a;
+  border: 1px solid #dbc3ac;
+}
+.cava-store .cava-landing-hero :is(button, a):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.cava-landing-copy { align-self: center; padding: clamp(40px, 7vw, 110px); max-width: 760px; }
+.cava-landing-copy h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(48px, 6.5vw, 92px); line-height: .98; letter-spacing: -.045em; margin: 20px 0 26px; }
+.cava-landing-copy > p:not(.cava-eyebrow) { max-width: 430px; font-size: 17px; line-height: 1.7; }
+.cava-landing-actions { display:flex; flex-wrap:wrap; align-items:center; gap: 20px; margin-top: 30px; }
+.cava-landing-link { color:inherit; text-decoration:none; border-bottom:1px solid #8f785e; padding:12px 0; }
+.cava-landing-features { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; padding: 58px clamp(24px,7vw,110px) 70px; }
+.cava-landing-features article { border-top:1px solid #b8a690; padding-top:20px; }
+.cava-landing-features span { font-size:11px; letter-spacing:.12em; }
+.cava-landing-features h2 { font-family:Georgia,serif; font-size:28px; font-weight:400; margin:16px 0 8px; }
+.cava-landing-features p { line-height:1.6; max-width:310px; }
+.cava-landing-features a { display:inline-block; color:inherit; padding:10px 0; }
+@media (max-width: 700px) {
+  .cava-landing-hero { min-height: 550px; }
+  .cava-landing-copy { align-self: end; padding: 110px 24px 84px; }
+  .cava-hero-media :is(img, video) { object-position: center 64%; }
+  .cava-hero-media::after {
+    background: linear-gradient(0deg, rgb(27 16 12 / 96%), rgb(27 16 12 / 80%) 47%, rgb(27 16 12 / 10%) 90%);
+  }
+  .cava-store .cava-hero-playback { right: 24px; bottom: 20px; }
+  .cava-landing-features { grid-template-columns: 1fr; gap: 24px; padding: 40px 24px; }
+}

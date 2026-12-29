@@ -57,3 +57,40 @@
 .cava-store .cava-request-disclosure>summary::after{content:'+';font-size:24px}
 .cava-store .cava-request-disclosure[open]>summary::after{content:'−'}
 .cava-store .cava-request-disclosure .cava-event-request{margin-top:0}
+
+.cava-store .cava-gallery-photo {
+  display: block;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #e8d8ca;
+  cursor: zoom-in;
+}
+.cava-store .cava-gallery-photo img { object-position: center 58%; }
+.cava-store .cava-gallery-viewer {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 8px;
+  width: min(850px, calc(100vw - 24px));
+  height: min(850px, calc(100dvh - 24px));
+  padding: 10px;
+  background: #f8f5f0;
+  color: #35241c;
+}
+.cava-store .cava-gallery-viewer .cava-gallery-full {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cava-store .cava-gallery-close { justify-self: end; }
+.cava-store .cava-gallery-controls { display: flex; align-items: center; gap: 12px; }
+.cava-store .cava-gallery-viewer button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #b8a690;
+  background: white;
+  color: inherit;
+}
