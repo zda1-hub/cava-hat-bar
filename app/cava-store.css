@@ -109,3 +109,17 @@
   min-height: 44px;
 }
 .cava-store #editor-size-guide:not([hidden]) { margin-top: 12px; }
+
+@media (max-width: 700px) {
+  .cava-store .cava-topbar {
+    padding: 8px 16px;
+    font-size: 11px;
+    letter-spacing: .07em;
+    text-align: center;
+  }
+  .cava-store .cava-header { padding-top: 8px; }
+  .cava-store .cava-header .cava-logo .cava-brand-badge { width: 52px; height: 52px; }
+  .cava-store .cava-primary-nav { margin-top: 6px; }
+  .cava-store .cava-primary-nav :is(button, a) { min-height: 44px; padding-block: 9px; }
+  .cava-store .cava-view-nav { padding-block: 4px; }
+}

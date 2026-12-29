@@ -16,11 +16,8 @@
 .cava-store .cava-event-packages td,.cava-store .cava-event-packages th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .cava-store .cava-events .cava-event-note{max-width:900px;margin:28px auto 0;font-size:.875rem;text-align:center}
 .cava-store .cava-gallery-heading{margin-bottom:32px;max-width:760px}
-.cava-store .cava-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.cava-store .cava-gallery-grid figure{margin:0;overflow:hidden;background:#e8d8ca;aspect-ratio:4/5}
-.cava-store .cava-gallery-grid img{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:900px){.cava-store .cava-event-packages{gap:14px}.cava-store .cava-event-packages article{padding:24px 18px}}
-@media(max-width:760px){.cava-store .cava-events,.cava-store .cava-event-gallery{padding:48px 20px;scroll-margin-top:110px}.cava-store .cava-event-packages{grid-template-columns:1fr;gap:20px}.cava-store .cava-event-includes{min-height:0}.cava-store .cava-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:760px){.cava-store .cava-events,.cava-store .cava-event-gallery{padding:48px 20px;scroll-margin-top:110px}.cava-store .cava-event-packages{grid-template-columns:1fr;gap:20px}.cava-store .cava-event-includes{min-height:0}}
 
 .cava-store .cava-package-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;min-height:44px;border-bottom:1px solid #ac854a;font-size:14px;line-height:1.5;text-decoration:none}
 .cava-store .cava-event-terms{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1300px;margin:36px auto 0;border-top:1px solid #d6c9bd;padding-top:28px}
@@ -58,6 +55,43 @@
 .cava-store .cava-request-disclosure[open]>summary::after{content:'−'}
 .cava-store .cava-request-disclosure .cava-event-request{margin-top:0}
 
+.cava-store .cava-gallery-reel-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.cava-store .cava-gallery-reel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(200px, 30%, 380px);
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  overscroll-behavior: contain auto;
+  padding: 4px 4px 12px;
+}
+.cava-store .cava-gallery-reel-bar button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #b8a690;
+  background: #fff;
+  font-size: 20px;
+}
+.cava-store .cava-gallery-reel-bar button:disabled { opacity: .4; cursor: default; }
+.cava-store .cava-gallery-reel:focus-visible {
+  outline: 2px solid #ae854b;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cava-store .cava-gallery-reel { scroll-behavior: smooth; }
+}
+@media (max-width: 760px) {
+  .cava-store .cava-gallery-reel { grid-auto-columns: 83%; gap: 12px; }
+}
 .cava-store .cava-gallery-photo {
   display: block;
   padding: 0;
@@ -66,8 +100,15 @@
   aspect-ratio: 4 / 5;
   background: #e8d8ca;
   cursor: zoom-in;
+  scroll-snap-align: start;
 }
-.cava-store .cava-gallery-photo img { object-position: center 58%; }
+.cava-store .cava-gallery-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
 .cava-store .cava-gallery-viewer {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
@@ -93,4 +134,11 @@
   border: 1px solid #b8a690;
   background: white;
   color: inherit;
+}
+
+@media (max-width: 760px) {
+  .cava-store .cava-event-gallery { padding-block: 24px 36px; }
+  .cava-store .cava-gallery-heading { margin-bottom: 16px; }
+  .cava-store .cava-event-gallery h1 { margin: 0 0 8px; }
+  .cava-store .cava-gallery-heading p { margin: 0; }
 }

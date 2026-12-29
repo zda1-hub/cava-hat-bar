@@ -70,8 +70,21 @@
 .cava-landing-features p { line-height:1.6; max-width:310px; }
 .cava-landing-features a { display:inline-block; color:inherit; padding:10px 0; }
 @media (max-width: 700px) {
-  .cava-landing-hero { min-height: 550px; }
-  .cava-landing-copy { align-self: end; padding: 110px 24px 52px; }
+  .cava-landing-hero { min-height: 500px; }
+  .cava-landing-copy { align-self: end; padding: 88px 24px 36px; }
+  .cava-landing-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 360px;
+    margin-top: 22px;
+  }
+  .cava-store .cava-landing-actions .cava-hero-create {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 11px 16px;
+  }
+  .cava-store .cava-hero-gallery { justify-content: center; padding-inline: 8px; }
   .cava-hero-media :is(img, video) { object-position: center 64%; }
   .cava-hero-media::after {
     background: linear-gradient(0deg, rgb(27 16 12 / 96%), rgb(27 16 12 / 80%) 47%, rgb(27 16 12 / 10%) 90%);
