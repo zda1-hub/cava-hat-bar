@@ -7,5 +7,5 @@ export default defineConfig({
  base: './',
  publicDir: fileURLToPath(new URL('./public',import.meta.url)),
  plugins:[react()],
- build:{outDir:fileURLToPath(new URL('./dist-pages',import.meta.url)),emptyOutDir:true}
+ build:{outDir:fileURLToPath(new URL('./dist-pages',import.meta.url)),emptyOutDir:true,rollupOptions:{input:{home:fileURLToPath(new URL('./pages/index.html',import.meta.url)),gallery:fileURLToPath(new URL('./pages/gallery/index.html',import.meta.url))}}}
 });

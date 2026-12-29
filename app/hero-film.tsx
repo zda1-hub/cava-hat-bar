@@ -1,43 +1,60 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {assetPath} from './asset-path';
 
 export default function HeroFilm() {
-  const [enabled, setEnabled] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoSource, setVideoSource] = useState('');
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const start = () => setEnabled(!motion.matches);
-    const respectMotion = () => {
+    function syncSource() {
       if (motion.matches) {
-        setEnabled(false);
+        setVideoSource('');
         setPlaying(false);
+      } else {
+        setVideoSource(assetPath('/cava-shoot/cava-loop.mp4'));
       }
-    };
+    }
 
-    if (document.readyState === 'complete') start();
-    else window.addEventListener('load', start, {once: true});
-    motion.addEventListener('change', respectMotion);
+    if (document.readyState === 'complete') syncSource();
+    else window.addEventListener('load', syncSource, {once: true});
+    motion.addEventListener('change', syncSource);
     return () => {
-      window.removeEventListener('load', start);
-      motion.removeEventListener('change', respectMotion);
+      window.removeEventListener('load', syncSource);
+      motion.removeEventListener('change', syncSource);
     };
   }, []);
 
-  return <>
-    <div className="cava-hero-media" aria-hidden="true">
-      <img src={assetPath('/cava-shoot/cava-film-poster.webp')} width={540} height={960} alt="" fetchPriority="high"/>
-      {enabled && <video src={assetPath('/cava-shoot/cava-film.mp4')}
-        autoPlay muted loop playsInline preload="none" tabIndex={-1}
-        onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
-        onError={() => {setEnabled(false); setPlaying(false);}}
-      />}
-    </div>
-    {playing && <button type="button" className="cava-hero-playback" onClick={() => {
-      setEnabled(false);
-      setPlaying(false);
-    }}>
-      Pause motion
-    </button>}
-  </>;
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!videoSource || !video) return;
+
+    function tryPlayback() {
+      if (!video || !video.paused || video.error) return;
+      video.defaultMuted = true;
+      video.muted = true;
+      void video.play().catch(() => {
+        // Keep the still visible until playback is allowed.
+      });
+    }
+
+    tryPlayback();
+    window.addEventListener('click', tryPlayback, true);
+    window.addEventListener('keydown', tryPlayback, true);
+    return () => {
+      window.removeEventListener('click', tryPlayback, true);
+      window.removeEventListener('keydown', tryPlayback, true);
+    };
+  }, [videoSource]);
+
+  return <div className="cava-hero-media" aria-hidden="true">
+    <img src={assetPath('/cava-shoot/cava-film-poster.webp')} width={540} height={960} alt="" fetchPriority="high"/>
+    {videoSource && <video ref={videoRef} src={videoSource}
+      autoPlay muted loop playsInline preload="auto" tabIndex={-1}
+      className={playing ? 'is-playing' : undefined}
+      onPlaying={() => setPlaying(true)}
+      onError={() => setPlaying(false)}
+    />}
+  </div>;
 }
