@@ -1,6 +1,9 @@
 import {useEffect, useRef, useState} from 'react';
 import {assetPath} from './asset-path';
 
+const originalFilm = '/cava-shoot/cava-loop-original.mp4';
+const compatibleFilm = '/cava-shoot/cava-loop-hd.mp4';
+
 export default function HeroFilm() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoSource, setVideoSource] = useState('');
@@ -15,7 +18,8 @@ export default function HeroFilm() {
         setPlaying(false);
         setUseAnimation(false);
       } else {
-        setVideoSource(assetPath('/cava-shoot/cava-loop.mp4'));
+        const supportsOriginal = document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L120.B0"');
+        setVideoSource(supportsOriginal ? originalFilm : compatibleFilm);
       }
     }
 
@@ -53,14 +57,18 @@ export default function HeroFilm() {
   }, [videoSource]);
 
   return <div className="cava-hero-media" aria-hidden="true">
-    <img src={assetPath('/cava-shoot/cava-film-poster.webp')} width={540} height={960} alt="" fetchPriority="high"/>
+    <img src={assetPath('/cava-shoot/cava-film-poster-hd.webp')} width={1080} height={1920} alt="" fetchPriority="high"/>
     {videoSource && useAnimation && !playing &&
-      <img src={assetPath('/cava-shoot/cava-loop-fallback.webp')} width={256} height={456} alt=""/>}
-    {videoSource && <video ref={videoRef} src={videoSource}
+      <img src={assetPath('/cava-shoot/cava-loop-fallback-hd.webp')} width={540} height={960} alt=""/>}
+    {videoSource && <video key={videoSource} ref={videoRef} src={assetPath(videoSource)}
       autoPlay muted loop playsInline preload="auto" tabIndex={-1}
       className={playing ? 'is-playing' : undefined}
       onPlaying={() => setPlaying(true)}
-      onError={() => {setPlaying(false); setUseAnimation(true);}}
+      onError={() => {
+        setPlaying(false);
+        if (videoSource === originalFilm) setVideoSource(compatibleFilm);
+        else setUseAnimation(true);
+      }}
     />}
   </div>;
 }
