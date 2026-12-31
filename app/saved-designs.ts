@@ -23,10 +23,11 @@ export function readSavedBag(raw: string): BagItem[] {
     }
     const d = {...item.design, pieces: Array.isArray(item.design.pieces) ? item.design.pieces.map(p => typeof p?.src === 'string' ? {...p, src: p.src.replace(/^\/?cava-hat-bar\//, '/')} : p) : item.design.pieces};
     if (!cowboyHatRenders[d.shape]?.[d.color] || !savedSizes.includes(d.size) || !text(d.notes, 1000) || !['Back', 'Side'].includes(d.tie) || !Array.isArray(d.pieces) || d.pieces.length > 10) throw new Error('Invalid saved design');
+    if(d.viewDegrees!==undefined&&(!Number.isInteger(d.viewDegrees)||d.viewDegrees<0||d.viewDegrees>=360))throw new Error('Invalid saved view');
     const pieceIds = new Set<string>();
     for (const p of d.pieces) {
       if (!p || !ids.has(p.id) || pieceIds.has(p.id) || !kinds.has(p.kind) || !text(p.label, 80) || !text(p.name, 100) || ![p.x, p.y, p.angle, p.scale].every(Number.isFinite) || p.scale < .3 || p.scale > 2 || Math.abs(p.x) > 100 || Math.abs(p.y) > 100 || (p.kind === 'branding' ? !text(p.text, 5) : !text(p.src, 300) || !/^\/(cowboy-renderings|cava-final|catalog-accessories)\/[\w.-]+\.(png|webp)$/i.test(p.src))) throw new Error('Invalid saved piece');
-      if (p.anchor !== undefined && (!p.anchor || !['branding','feather'].includes(p.kind) ||
+      if (p.anchor !== undefined && (!p.anchor || !['branding','feather','charm','pin'].includes(p.kind) ||
           !Number.isInteger(p.anchor.degrees) || p.anchor.degrees < 0 || p.anchor.degrees >= 360 ||
           !Number.isInteger(p.anchor.height) || p.anchor.height < 5 || p.anchor.height > 90)) throw new Error('Invalid crown placement');
       pieceIds.add(p.id);

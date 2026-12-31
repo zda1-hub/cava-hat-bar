@@ -123,3 +123,16 @@ test('independent 360 placements round-trip into the quote and reject invalid co
   anchor.height=130;
   assert.throws(read,/Invalid crown placement/);
 });
+
+test('rear charms and side pins retain their angles, band tie and package allowances',()=>{
+  const pieces:import('../app/hat-editor').Piece[]=[design.pieces[0],
+    {id:'charm',label:'Accessory 1',name:'Charm 01',kind:'charm',src:'/catalog-accessories/charm-01.png',x:0,y:0,angle:15,scale:1,anchor:{degrees:180,height:14}},
+    {id:'accessory2',label:'Accessory 2',name:'Pin 03',kind:'pin',src:'/catalog-accessories/pin-03.png',x:-10,y:0,angle:0,scale:1,anchor:{degrees:90,height:17}}];
+  const read=()=>readSavedBag(JSON.stringify([{...item,design:{...design,shape:'Wool Cowboy',color:'Brown',size:'7',pieces,tie:'Back'}}]));
+  const saved=read();
+  assert.equal(saved[0].price,155);
+  assert.match(hatInquiry(saved),/Charm 01 · back \(180°.*Pin 03 · right \(90°.*Band tie: Back/);
+  assert.deepEqual(saved[0].design?.pieces,pieces);
+  pieces[1]={...pieces[1],anchor:{degrees:360,height:14}};
+  assert.throws(read,/Invalid crown placement/);
+});

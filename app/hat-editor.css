@@ -102,3 +102,15 @@
   .cava-store .hat-modal .hat-preview:has(.turntable) {height:74%}
   .cava-store .hat-modal .hat-preview:has(.turntable) + .hat-options {height:26%}
 }
+.cava-store .turn-directions {display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,420px)}
+.cava-store .turn-directions button {border:0;border-bottom:2px solid #e7ded6;min-height:44px;padding:4px;background:white;color:#38251c;font-size:14px}
+.cava-store .turn-directions button[aria-pressed=true] {border-color:#38251c;background:#f7f2ed;font-weight:600}
+@media(max-width:760px) {
+ .cava-store .hat-modal .turntable {min-height:240px}
+ .cava-store .hat-modal .turntable label {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .cava-store .hat-modal .turntable label:focus-within {position:static;width:100%;height:auto;clip-path:none}
+ .cava-store .hat-modal .turntable p {margin:6px 0}
+}
+@media(max-width:760px) and (max-height:740px){
+ .cava-store .hat-modal .turntable {min-height:186px}
+}

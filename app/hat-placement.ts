@@ -21,3 +21,14 @@ export function placementLabel(anchor?:Anchor) {
   const side=['front','front right','right','back right','back','back left','left','front left'][Math.round(anchor.degrees/45)%8];
   return ` · ${side} (${anchor.degrees}° from front, ${anchor.height}% up crown)`;
 }
+
+// Convert front-photo offsets to an initial crown position until the customer
+// taps a precise spot in 3D. The band wraps the whole circumference.
+export function crownAnchor(piece:{kind:string;x:number;y:number;anchor?:Anchor}):Anchor {
+  if(piece.anchor)return piece.anchor;
+  const brand=piece.kind==='branding', feather=piece.kind==='feather';
+  return {
+    degrees:wrap((brand?0:feather?36:48)+piece.x*2.4),
+    height:Math.round(Math.min(90,Math.max(5,(brand?47:feather?32:14)-piece.y*3)))
+  };
+}
