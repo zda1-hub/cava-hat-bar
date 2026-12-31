@@ -82,6 +82,11 @@
   font-size: 20px;
 }
 .cava-store .cava-gallery-reel-bar button:disabled { opacity: .4; cursor: default; }
+.cava-store .cava-gallery-reel-bar .cava-gallery-auto {
+  width: auto;
+  padding: 0 10px;
+  font-size: 14px;
+}
 .cava-store .cava-gallery-reel:focus-visible {
   outline: 2px solid #ae854b;
   outline-offset: 3px;
