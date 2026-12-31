@@ -26,6 +26,9 @@ export function readSavedBag(raw: string): BagItem[] {
     const pieceIds = new Set<string>();
     for (const p of d.pieces) {
       if (!p || !ids.has(p.id) || pieceIds.has(p.id) || !kinds.has(p.kind) || !text(p.label, 80) || !text(p.name, 100) || ![p.x, p.y, p.angle, p.scale].every(Number.isFinite) || p.scale < .3 || p.scale > 2 || Math.abs(p.x) > 100 || Math.abs(p.y) > 100 || (p.kind === 'branding' ? !text(p.text, 5) : !text(p.src, 300) || !/^\/(cowboy-renderings|cava-final|catalog-accessories)\/[\w.-]+\.(png|webp)$/i.test(p.src))) throw new Error('Invalid saved piece');
+      if (p.anchor !== undefined && (!p.anchor || !['branding','feather'].includes(p.kind) ||
+          !Number.isInteger(p.anchor.degrees) || p.anchor.degrees < 0 || p.anchor.degrees >= 360 ||
+          !Number.isInteger(p.anchor.height) || p.anchor.height < 5 || p.anchor.height > 90)) throw new Error('Invalid crown placement');
       pieceIds.add(p.id);
     }
     const total = designTotal(d.shape, d.pieces, d.packageName);

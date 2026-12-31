@@ -57,7 +57,7 @@ export default function HeroFilm() {
   }, [videoSource]);
 
   return <div className="cava-hero-media" aria-hidden="true">
-    <img src={assetPath('/cava-shoot/cava-film-poster-hd.webp')} width={1080} height={1920} alt="" fetchPriority="high"/>
+    <img src={assetPath('/cava-shoot/cava-poster.webp')} width={1080} height={1920} alt="" fetchPriority="high"/>
     {videoSource && useAnimation && !playing &&
       <img src={assetPath('/cava-shoot/cava-loop-fallback-hd.webp')} width={540} height={960} alt=""/>}
     {videoSource && <video key={videoSource} ref={videoRef} src={assetPath(videoSource)}

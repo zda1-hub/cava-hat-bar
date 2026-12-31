@@ -13,3 +13,11 @@ export function placeArtwork(box:Box, kind:string, shape:string, color=''):Box {
   const cy=kind==='band'?bandY:kind==='feather'?bandY-h/2:bandY+4;
   return {x:cx-w/2,y:cy-h/2,w,h};
 }
+
+export type Anchor = { degrees: number; height: number };
+export const wrap = (degrees:number) => ((Math.round(degrees)%360)+360)%360;
+export function placementLabel(anchor?:Anchor) {
+  if (!anchor) return '';
+  const side=['front','front right','right','back right','back','back left','left','front left'][Math.round(anchor.degrees/45)%8];
+  return ` · ${side} (${anchor.degrees}° from front, ${anchor.height}% up crown)`;
+}

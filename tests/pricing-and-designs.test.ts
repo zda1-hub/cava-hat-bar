@@ -55,7 +55,7 @@ test('all supplied variants have matching product/editor images and no invented 
   assert.deepEqual(Object.keys(currentHatRenders),['Wool Cowboy','Straw Cowboy','Suede Fedora','Suede Cowboy']);
   for(const p of catalog){
     assert.equal(p.price,p.material==='Suede'?57:p.material==='Wool'?148:null);
-    assert.equal(p.worn,null);
+    assert.equal(p.worn,p.id==='wool-brown'?'/cava-shoot/brown-cowboy.jpg':null);
     assert.equal(currentHatRenders[p.shape][p.color],p.image);
     const bytes=await readFile(new URL(`../public${p.image}`,import.meta.url));
     assert.equal(bytes.subarray(1,4).toString(),'PNG');
@@ -110,4 +110,16 @@ test('all numbered catalog accessories exist, reopen, and share package allowanc
  const a=[{id:'feather',kind:'feather'},{id:'charm',kind:'charm'},{id:'accessory2',kind:'pin'}];
  assert.equal(designTotal('Suede Cowboy',a,'Classic'),71);assert.equal(designTotal('Suede Cowboy',a,'Signature'),77);assert.equal(designTotal('Suede Cowboy',a,'CAVA Reserve'),88);
  assert.equal(designTotal('Suede Cowboy',[...a,{id:'accessory3',kind:'pin'}],'CAVA Reserve'),95);
+});
+
+import {hatInquiry} from '../app/contact';
+import {wrap} from '../app/hat-placement';
+test('independent 360 placements round-trip into the quote and reject invalid coordinates',()=>{
+  const anchor={degrees:wrap(-180),height:48};
+  const pieces=[{...design.pieces[1],anchor},{...design.pieces[0],kind:'feather',id:'feather',anchor:{degrees:wrap(450),height:20}}];
+  const read=()=>readSavedBag(JSON.stringify([{...item,design:{...design,pieces}}]));
+  assert.deepEqual(read()[0].design?.pieces.map(p=>p.anchor?.degrees),[180,90]);
+  assert.match(hatInquiry(read()),/back \(180°.*right \(90°/);
+  anchor.height=130;
+  assert.throws(read,/Invalid crown placement/);
 });

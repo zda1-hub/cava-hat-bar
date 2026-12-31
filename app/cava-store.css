@@ -123,3 +123,17 @@
   .cava-store .cava-primary-nav :is(button, a) { min-height: 44px; padding-block: 9px; }
   .cava-store .cava-view-nav { padding-block: 4px; }
 }
+
+.cava-store .cava-product-photo img.worn-photo {object-fit:cover;padding:0;object-position:50% 38%}
+.cava-products article {position:relative}
+.cava-store .model-link {display:none}
+@media (hover:none),(pointer:coarse) {
+  .cava-store .model-link {display:block;position:absolute;top:4px;right:4px;background:#fffc;color:#35241c;border:0;font-size:14px;min-height:44px;padding:6px 10px;text-decoration:underline}
+  .cava-store .cava-product-photo:hover:not(:focus-visible) .worn-photo {opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.cava-store .cava-product-photo img {transition:none}}
+.cava-store .cava-product-dialog > div {min-width:0}
+.cava-store .cava-size-picks {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cava-store .cava-size-picks button {padding:8px 2px;min-height:44px}
+.cava-store .cava-product-dialog > div > img {display:block;max-width:100%}
+.cava-store .cava-product-dialog .cava-text-button {min-height:44px}

@@ -10,4 +10,6 @@ export const legacyCatalog=[
  {id:'beige',name:'The Cattleman — Beige',color:'Beige',price:148,image:image('felt-hats-cream-xs-55-teddy-cattleman-41440116867203.jpg'),worn:image('felt-hats-teddy-cattleman-cowboy-hat-1239268944.png')},
 ];
 
-export const catalog = hatProducts.map(p => ({...p, name:`${p.shape} — ${p.color}`, price:(p.material==='Suede'?57:p.material==='Wool'?148:null) as number|null, worn:null as string|null}));
+// Only assign a portrait to its individual product, never every hat of the same color.
+const portraits: Record<string,string> = {'wool-brown':'/cava-shoot/brown-cowboy.jpg'};
+export const catalog = hatProducts.map(p => ({...p, name:`${p.shape} — ${p.color}`, price:(p.material==='Suede'?57:p.material==='Wool'?148:null) as number|null, worn:portraits[p.id] ?? null}));
