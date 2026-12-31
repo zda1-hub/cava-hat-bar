@@ -6,7 +6,7 @@ import {cowboyHatRenders} from './hat-assets';
 import {fabric,ribbon} from './hat-materials';
 import {crownAnchor,wrap, type Anchor} from './hat-placement';
 
-const colors:Record<string,string> = {Brown:'#613c28',Ivory:'#f2e7d6','Olive Green':'#55543b',Black:'#262425','Chocolate Brown':'#673d31',Caramel:'#dbab7e',Beige:'#c5ac8d'};
+const colors:Record<string,string> = {Espresso:'#392a26',Tito:'#f4e8d8',Dante:'#19181a',Bella:'#dcb495',Cognac:'#884e30',Brown:'#613c28',Ivory:'#f2e7d6','Olive Green':'#55543b',Black:'#262425','Chocolate Brown':'#673d31',Caramel:'#dbab7e',Beige:'#c5ac8d'};
 const rad=Math.PI/180;
 
 // Build the crown and rolled brim as separate continuous surfaces. The crown

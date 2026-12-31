@@ -5,7 +5,7 @@ import {readSavedBag} from '../app/saved-designs';
 import {assetPath} from '../app/asset-path';
 import {catalog} from '../app/catalog';
 import {currentHatRenders, hatProducts} from '../app/hat-products';
-import {placeArtwork} from '../app/hat-placement';
+import {onProduct,placeArtwork} from '../app/hat-placement';
 import {readFile} from 'node:fs/promises';
 
 test('all event tier boundaries match the owner PDF; 200 is never silently assigned', () => {
@@ -51,15 +51,16 @@ test('GitHub Pages saved asset IDs migrate without duplicated subdirectories', (
 });
 
 test('all supplied variants have matching product/editor images and no invented retail prices', async () => {
-  assert.equal(catalog.length,9);
+  assert.equal(catalog.length,12);
   assert.deepEqual(Object.keys(currentHatRenders),['Wool Cowboy','Straw Cowboy','Suede Fedora','Suede Cowboy']);
   for(const p of catalog){
     assert.equal(p.price,p.material==='Suede'?57:p.material==='Wool'?148:null);
-    assert.equal(p.worn,p.id==='wool-brown'?'/cava-shoot/brown-cowboy.jpg':null);
+    assert.equal(p.worn,p.id==='wool-espresso'?'/cava-shoot/brown-cowboy.jpg':null);
     assert.equal(currentHatRenders[p.shape][p.color],p.image);
     const bytes=await readFile(new URL(`../public${p.image}`,import.meta.url));
     assert.equal(bytes.subarray(1,4).toString(),'PNG');
-    assert.ok(bytes.readUInt32BE(16)>=1000 && bytes.readUInt32BE(20)>=1000);
+    if(p.material==='Wool')assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[560,374]);
+    else assert.ok(bytes.readUInt32BE(16)>=1000 && bytes.readUInt32BE(20)>=1000);
     assert.equal(bytes[25],6,'RGBA cutout required');
   }
 });
@@ -135,4 +136,13 @@ test('rear charms and side pins retain their angles, band tie and package allowa
   assert.deepEqual(saved[0].design?.pieces,pieces);
   pieces[1]={...pieces[1],anchor:{degrees:360,height:14}};
   assert.throws(read,/Invalid crown placement/);
+});
+
+test('the product image shows front details and hides rear details for every hat',()=>{
+  for(const {shape,color} of hatProducts){
+    const box={x:0,y:0,w:5,h:5};
+    const front=onProduct({degrees:0,height:14},box,shape,color);
+    assert.ok(front && front.left>25 && front.left<55 && front.top>45 && front.top<70);
+    assert.equal(onProduct({degrees:180,height:14},box,shape,color),null);
+  }
 });

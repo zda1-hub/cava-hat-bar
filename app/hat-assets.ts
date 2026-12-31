@@ -16,4 +16,6 @@ export const charmAssets: Record<string, string> = { "Gold Horseshoe": cowboyAss
 
 
 // Retain discontinued designs for existing browser saves.
-export const cowboyHatRenders: Record<string, Record<string, string>> = {...legacyHatRenders, 'Suede Sonoran': {Beige:'/cava-final/suede-sonoran-beige.png', Brown:'/cava-final/suede-sonoran-brown.png'}, ...currentHatRenders};
+export const cowboyHatRenders: Record<string, Record<string, string>> = {...legacyHatRenders, 'Suede Sonoran': {Beige:'/cava-final/suede-sonoran-beige.png', Brown:'/cava-final/suede-sonoran-brown.png'}, ...currentHatRenders,
+  'Wool Cowboy':{...currentHatRenders['Wool Cowboy'],Brown:'/cava-final/wool-brown.png',Ivory:'/cava-final/wool-ivory.png'}
+};
